@@ -1,8 +1,10 @@
 
 FROM binwiederhier/ntfy:latest
 
-RUN mkdir -p /var/cache/ntfy && chmod 777 /var/cache/ntfy
+USER root
+
+RUN mkdir -p /tmp/ntfy-cache && chmod 777 /tmp/ntfy-cache
 
 EXPOSE 80
 
-CMD ["serve", "--cache-file", "/var/cache/ntfy/cache.db"]
+CMD ["serve", "--cache-file", "/tmp/ntfy-cache/cache.db"]
